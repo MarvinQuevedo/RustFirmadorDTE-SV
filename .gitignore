@@ -4,3 +4,6 @@ __debug_*
 private_key.pem
 /rust/target/
 /typescript/node_modules/
+java/target/firmador-dte-sv-1.0.0.jar
+.gitignore
+java/target/

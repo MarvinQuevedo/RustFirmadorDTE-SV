@@ -7,10 +7,11 @@ Este repositorio contiene dos implementaciones del firmador de documentos electr
 - **[`rust/`](./rust/)**: **(Recomendado)** La nueva implementación en Rust. Más rápida, segura y con servidor web Axum integrado.
 - **[`go/`](./go/)**: La implementación original en Go. Se mantiene como referencia y para validación cruzada.
 - **[`typescript/`](./typescript/)**: Implementación en TypeScript/Node.js. Útil para entornos JS y validación adicional.
+- **[`java/`](./java/)**: Implementación en Java (Maven). Útil para entornos empresariales JVM.
 
 ## Scripts de Utilidad
 
-- `verify_signatures.sh`: Script para verificar que las tres implementaciones (Go, Rust, TypeScript) generan firmas idénticas (byte-for-byte) utilizando una clave compartida.
+- `verify_signatures.sh`: Script para verificar que las cuatro implementaciones (Go, Rust, TypeScript, Java) generan firmas idénticas (byte-for-byte) utilizando una clave compartida.
 
 ## Migración
 

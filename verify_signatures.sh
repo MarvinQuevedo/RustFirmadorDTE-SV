@@ -268,15 +268,29 @@ else
     exit 1
 fi
 
-# 7. Compare
+# 7. Run Java implementation
+echo "Running Java implementation..."
+if command -v mvn &> /dev/null; then
+    # Build quietly
+    (cd java && mvn clean package -DskipTests -q)
+    # Run the shaded jar
+    JAVA_JWS=$(java -jar java/target/firmador-dte-sv-1.0.0.jar)
+    echo "Java JWS: ${JAVA_JWS}"
+else
+    echo "Error: mvn (Maven) not found."
+    exit 1
+fi
+
+# 8. Compare
 echo ""
-if [ "$GO_JWS" == "$RUST_JWS" ] && [ "$GO_JWS" == "$TS_JWS" ]; then
+if [ "$GO_JWS" == "$RUST_JWS" ] && [ "$GO_JWS" == "$TS_JWS" ] && [ "$GO_JWS" == "$JAVA_JWS" ]; then
     echo "SUCCESS: All signatures match perfectly!"
 else
     echo "FAILURE: Signatures differ."
     echo "Go:   $GO_JWS"
     echo "Rust: $RUST_JWS"
     echo "TS:   $TS_JWS"
+    echo "Java: $JAVA_JWS"
     exit 1
 fi
 
