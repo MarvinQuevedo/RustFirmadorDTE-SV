@@ -1,2 +1,5 @@
 uploads/*.crt
 __debug_*
+/target/
+private_key.pem
+/rust/target/
