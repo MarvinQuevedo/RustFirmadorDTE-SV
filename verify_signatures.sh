@@ -256,14 +256,27 @@ EOF
 RUST_JWS=$(cd rust && cargo run --quiet --example sign_shared)
 echo "Rust JWS: ${RUST_JWS}"
 
-# 6. Compare
+# 6. Run TypeScript implementation
+echo "Running TypeScript implementation..."
+if command -v npm &> /dev/null; then
+    # Ensure dependencies are installed (quietly)
+    (cd typescript && npm install --silent)
+    TS_JWS=$(cd typescript && npx ts-node src/verify.ts)
+    echo "TS JWS: ${TS_JWS}"
+else
+    echo "Error: npm not found."
+    exit 1
+fi
+
+# 7. Compare
 echo ""
-if [ "$GO_JWS" == "$RUST_JWS" ]; then
-    echo "SUCCESS: Signatures match perfectly!"
+if [ "$GO_JWS" == "$RUST_JWS" ] && [ "$GO_JWS" == "$TS_JWS" ]; then
+    echo "SUCCESS: All signatures match perfectly!"
 else
     echo "FAILURE: Signatures differ."
     echo "Go:   $GO_JWS"
     echo "Rust: $RUST_JWS"
+    echo "TS:   $TS_JWS"
     exit 1
 fi
 
